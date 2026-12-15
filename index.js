@@ -15,7 +15,7 @@ const utils = require('./lib/utils');
 
 MongoMemoryServer.create().then(mongoServer => {
   const mongoUri = mongoServer.getUri();
-  mongoose.connect(mongoUri, { useNewUrlParser: true, useUnifiedTopology: true });
+  mongoose.connect(mongoUri);
 });
 
 const Hoot = require('./lib/hoot.model');

@@ -51,19 +51,14 @@ router.post('/', (req, res) => {
     username: req.user,
   });
 
-  return tweet.save((err, _tweet) => {
-    if (err) {
-      const errors = [];
-      Object.keys(err.errors).forEach(key => {
-        errors.push(err.errors[key].message);
-      });
-      return res.status(500).send(errors[0]);
-    }
-
-    return _tweet.populate('replyto', (_err, __tweet) => {
-      return res.status(201).json(__tweet);
+  return tweet
+    .save()
+    .then(_tweet => _tweet.populate('replyto'))
+    .then(_tweet => res.status(201).json(_tweet))
+    .catch(err => {
+      const errors = Object.values(err.errors || {}).map(e => e.message);
+      return res.status(500).send(errors[0] || err.message);
     });
-  });
 });
 
 /*
@@ -144,10 +139,11 @@ router.post(
     if (liked || (liked === undefined && !previouslyLiked)) {
       hoot.likes.push(req.user);
     }
-    return hoot.save((_err, _hoot) => {
-      if (_err) return res.status(500).send(_err.message);
-      return res.json(_hoot);
-    });
+    try {
+      return res.json(await hoot.save());
+    } catch (err) {
+      return res.status(500).send(err.message);
+    }
   }),
 );
 
