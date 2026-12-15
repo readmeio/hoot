@@ -18,9 +18,7 @@ MongoMemoryServer.create().then(mongoServer => {
   mongoose.connect(mongoUri, { useNewUrlParser: true, useUnifiedTopology: true });
 });
 
-require('./lib/hoot.model');
-
-const Hoot = mongoose.model('Hoot');
+const Hoot = require('./lib/hoot.model');
 
 // Create some test hoots on startup so there's always some data
 Hoot.create(require('./lib/fixtures'));

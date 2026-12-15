@@ -2,22 +2,20 @@
   "name": "Hoot",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
-  "scripts": {
-    "posttest": "bash ./bin/openapi/generate.sh && rdme openapi:validate openapi.json",
-    "prettier": "prettier --list-different --write \"./**/**.js\"",
-    "start": "node index.js",
-    "test": "eslint . && prettier --check .",
-    "upload": "export $(grep -v '^#' .env | xargs) && bash ./bin/openapi/upload.sh"
-  },
+  "license": "ISC",
+  "author": "ReadMe",
   "repository": {
     "type": "git",
     "url": "https://github.com/readmeio/hoot"
   },
-  "author": "ReadMe",
-  "license": "ISC",
-  "engines": {
-    "node": "^16"
+  "main": "index.js",
+  "scripts": {
+    "format": "oxlint --fix && oxfmt --write",
+    "lint": "oxlint && oxfmt --check",
+    "posttest": "bash ./bin/openapi/generate.sh && rdme openapi:validate openapi.json",
+    "start": "node index.js",
+    "test": "npm run lint",
+    "upload": "export $(grep -v '^#' .env | xargs) && bash ./bin/openapi/upload.sh"
   },
   "dependencies": {
     "bad-words": "^3.0.4",
@@ -29,16 +27,17 @@
     "jsonwebtoken": "^9.0.0",
     "mongodb-memory-server": "^8.12.2",
     "mongoose": "^5.11.4",
-    "node-fetch": "^2.6.1",
     "pug": "^3.0.2",
     "readmeio": "^6.1.0"
   },
   "devDependencies": {
-    "@readme/eslint-config": "^10.6.0",
-    "eslint": "^8.42.0",
-    "prettier": "^2.8.8",
+    "@readme/oxlint-config": "^15.2.1",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "rdme": "8.6.1",
     "swagger-inline": "^6.1.1"
   },
-  "prettier": "@readme/eslint-config/prettier"
+  "engines": {
+    "node": "^24"
+  }
 }

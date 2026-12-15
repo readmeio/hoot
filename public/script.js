@@ -1,6 +1,3 @@
-/* eslint-env browser */
-/* eslint no-use-before-define: ["error", { "functions": false }] */
-/* global $ */
 const username = $.cookie('username');
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -11,7 +8,7 @@ $(() => {
       'username',
       $('[name=username]')
         .val()
-        .replace(/[^a-zA-Z0-9_-]/g, '')
+        .replace(/[^a-zA-Z0-9_-]/g, ''),
     );
     window.location.href = '/home';
     return false;
@@ -38,9 +35,9 @@ $(() => {
     const imgpath = `https://avatars.hoot.at/${text}.svg`;
 
     const img = new Image();
-    img.onload = () => {
+    img.addEventListener('load', () => {
       $('.owl').css('background-image', `url(${imgpath})`);
-    };
+    });
     img.src = imgpath;
   });
 
@@ -71,7 +68,7 @@ $(() => {
         $('.hoots').prepend($h);
         $h.hide();
         $h.slideDown();
-      }
+      },
     );
 
     $('input, textarea', $('#post')).val('');
@@ -133,7 +130,7 @@ function addHoot(hoot) {
       href: `/@${hoot.username}`,
       class: 'username',
       html: `<span>@</span>${hoot.username}`,
-    })
+    }),
   );
   if (hoot.replyto) {
     $byline.append(
@@ -141,7 +138,7 @@ function addHoot(hoot) {
         href: `/hoot/${hoot.replyto._id}`,
         class: 'replying',
         html: `<i class="fa fa-reply"></i> replying to <span>@</span>${hoot.replyto.username}`,
-      })
+      }),
     );
   }
 
