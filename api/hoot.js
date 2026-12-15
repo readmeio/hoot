@@ -2,6 +2,8 @@ const Filter = require('bad-words');
 const router = require('express').Router();
 const mongoose = require('mongoose');
 
+const { asyncHandler } = require('../lib/utils');
+
 const Hoot = mongoose.model('Hoot');
 
 const filter = new Filter({
@@ -83,14 +85,17 @@ router.post('/', (req, res) => {
  * security:
  *   - basicAuth: []
  */
-router.get('/:id', async (req, res) => {
-  let hoot;
-  try {
-    hoot = await Hoot.findOne({ _id: req.params.id }).populate('replyto');
-  } catch (e) {} // eslint-disable-line no-empty
-  if (!hoot) return res.status(404).send('Unable to locate that specified hoot id!');
-  return res.json(hoot);
-});
+router.get(
+  '/:id',
+  asyncHandler(async (req, res) => {
+    let hoot;
+    try {
+      hoot = await Hoot.findOne({ _id: req.params.id }).populate('replyto');
+    } catch (e) {} // eslint-disable-line no-empty
+    if (!hoot) return res.status(404).send('Unable to locate that specified hoot id!');
+    return res.json(hoot);
+  }),
+);
 
 /*
  * @oas [post] /hoot/{id}/like
@@ -123,24 +128,27 @@ router.get('/:id', async (req, res) => {
  * security:
  *   - basicAuth: []
  */
-router.post('/:id/like', async (req, res) => {
-  let hoot;
-  try {
-    hoot = await Hoot.findOne({ _id: req.params.id });
-  } catch (e) {} // eslint-disable-line no-empty
-  if (!hoot) return res.status(404).send('Unable to locate that specified hoot id!');
+router.post(
+  '/:id/like',
+  asyncHandler(async (req, res) => {
+    let hoot;
+    try {
+      hoot = await Hoot.findOne({ _id: req.params.id });
+    } catch (e) {} // eslint-disable-line no-empty
+    if (!hoot) return res.status(404).send('Unable to locate that specified hoot id!');
 
-  const previouslyLiked = hoot.likes.includes(req.user);
-  hoot.likes = hoot.likes.filter(like => like !== req.user);
+    const previouslyLiked = hoot.likes.includes(req.user);
+    hoot.likes = hoot.likes.filter(like => like !== req.user);
 
-  const { liked } = req.body;
-  if (liked || (liked === undefined && !previouslyLiked)) {
-    hoot.likes.push(req.user);
-  }
-  return hoot.save((_err, _hoot) => {
-    if (_err) return res.status(500).send(_err.message);
-    return res.json(_hoot);
-  });
-});
+    const { liked } = req.body;
+    if (liked || (liked === undefined && !previouslyLiked)) {
+      hoot.likes.push(req.user);
+    }
+    return hoot.save((_err, _hoot) => {
+      if (_err) return res.status(500).send(_err.message);
+      return res.json(_hoot);
+    });
+  }),
+);
 
 module.exports = router;

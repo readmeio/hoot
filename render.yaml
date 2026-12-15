@@ -13,4 +13,4 @@ services:
     domains:
       - hoot.at
       - api.hoot.at
-    autoDeploy: true  # Deploys from `master`, where the Render Blueprint syncs from
+    autoDeploy: true # Deploys from `main`, where the Render Blueprint syncs from

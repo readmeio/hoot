@@ -16,8 +16,8 @@
   - See the `swagger-inline` usage in `/bin/openapi/generate.sh`
 - [`rdme`](https://github.com/readmeio/rdme) to upload the OpenAPI document to ReadMe's interactive [API Explorer](https://github.com/readmeio/api-explorer)
   - See the `rdme` usage in `/bin/openapi/upload.sh`
-- [`@readme/eslint-config`](https://github.com/readmeio/eslint-config), which ensures that this codebase conforms to ReadMe's core coding standards
-  - Run `npm test` to lint the codebase
+- [`@readme/oxlint-config`](https://github.com/readmeio/standards), which ensures that this codebase conforms to ReadMe's core coding standards
+  - Run `npm test` to lint the codebase, or `npm run format` to fix lint and formatting issues
 
 ### Other common tools used:
 
