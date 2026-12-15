@@ -26,9 +26,8 @@ router.get('/', (req, res) => {
     .sort('-createdAt')
     .limit(500)
     .populate('replyto')
-    .exec((err, hoots) => {
-      res.json(hoots);
-    });
+    .then(hoots => res.json(hoots))
+    .catch(err => res.status(500).send(err.message));
 });
 
 /*
@@ -61,9 +60,8 @@ router.get('/:username', (req, res) => {
   Hoot.find({ username: req.params.username })
     .sort('-createdAt')
     .populate('replyto')
-    .exec((err, hoots) => {
-      res.json(hoots);
-    });
+    .then(hoots => res.json(hoots))
+    .catch(err => res.status(500).send(err.message));
 });
 
 module.exports = router;
