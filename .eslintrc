@@ -1,6 +1,0 @@
-{
-  "extends": "@readme/eslint-config",
-  "rules": {
-    "no-underscore-dangle": "off"
-  }
-}
