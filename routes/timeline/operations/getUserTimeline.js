@@ -1,8 +1,8 @@
-const Hoot = require('../../../models/hoot');
-const { httpError } = require('../../../lib/utils');
-const { ErrorResponse, HootCollection, UserTimelinePathParams } = require('../../../lib/types');
+import { ErrorResponse, HootCollection, UserTimelinePathParams } from '../../../lib/types.js';
+import { httpError } from '../../../lib/utils.js';
+import Hoot from '../../../models/hoot.js';
 
-function getUserTimeline(fastify, path) {
+export function getUserTimeline(fastify, path) {
   fastify.get(path, {
     schema: {
       summary: "List user's hoots",
@@ -24,5 +24,3 @@ function getUserTimeline(fastify, path) {
     },
   });
 }
-
-module.exports = { getUserTimeline };

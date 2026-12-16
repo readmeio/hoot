@@ -5,7 +5,7 @@
 // When users log in, we simply store their username in a cookie — see $('#login').submit() in public/script.js
 // When users log out, we simply clear the cookie — see the /logout route in app.js
 
-module.exports = async req => {
+export default async function authorization(req) {
   // Authorization headers are used to authenticate requests from the HTTP API
   // We also pass users' Basic Auth credentials into the API docs via Custom Login! See middleware/jwt.js
   if (req.headers.authorization) {
@@ -23,4 +23,4 @@ module.exports = async req => {
   }
   req.email = `${req.user}@hoot.at`;
   req.requestContext.set('user', req.user);
-};
+}

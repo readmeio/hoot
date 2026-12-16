@@ -1,8 +1,8 @@
-const { createHoot } = require('./operations/createHoot');
-const { getHoot } = require('./operations/getHoot');
-const { likeHoot } = require('./operations/likeHoot');
+import { createHoot } from './operations/createHoot.js';
+import { getHoot } from './operations/getHoot.js';
+import { likeHoot } from './operations/likeHoot.js';
 
-module.exports = async function routes(fastify) {
+export default async function routes(fastify) {
   fastify.register(
     async instance => {
       createHoot(instance, '/');
@@ -12,4 +12,4 @@ module.exports = async function routes(fastify) {
     },
     { prefix: '/hoot' },
   );
-};
+}

@@ -1,8 +1,8 @@
-const { httpError } = require('../../../lib/utils');
-const { ErrorResponse, HootPathParams, LikeHootRequest, SmolHoot } = require('../../../lib/types');
-const { loadHootIntoContext } = require('../context');
+import { ErrorResponse, HootPathParams, LikeHootRequest, SmolHoot } from '../../../lib/types.js';
+import { httpError } from '../../../lib/utils.js';
+import { loadHootIntoContext } from '../context.js';
 
-function likeHoot(fastify, path) {
+export function likeHoot(fastify, path) {
   fastify.post(path, {
     schema: {
       summary: 'Like a hoot',
@@ -41,5 +41,3 @@ function likeHoot(fastify, path) {
     },
   });
 }
-
-module.exports = { likeHoot };

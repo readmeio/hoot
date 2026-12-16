@@ -1,14 +1,14 @@
-const Filter = require('bad-words');
+import Filter from 'bad-words';
 
-const Hoot = require('../../../models/hoot');
-const { BigHoot, CreateHootRequest, ErrorResponse } = require('../../../lib/types');
-const { httpError } = require('../../../lib/utils');
+import { BigHoot, CreateHootRequest, ErrorResponse } from '../../../lib/types.js';
+import { httpError } from '../../../lib/utils.js';
+import Hoot from '../../../models/hoot.js';
 
 const filter = new Filter({
   placeHolder: 'X',
 });
 
-function createHoot(fastify, path) {
+export function createHoot(fastify, path) {
   fastify.post(path, {
     schema: {
       summary: 'Create a hoot',
@@ -40,5 +40,3 @@ function createHoot(fastify, path) {
     },
   });
 }
-
-module.exports = { createHoot };

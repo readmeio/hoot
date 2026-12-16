@@ -1,10 +1,10 @@
-const { sign } = require('jsonwebtoken');
+import jsonwebtoken from 'jsonwebtoken';
 
 // This hook demonstrates how to use Hoot login credentials to log users
 // into the Hoot ReadMe documentation using Custom Login and JWT (JSON Web Token)
 // Read our docs to learn more: https://docs.readme.com/guides/docs/custom-login-with-readme
 
-module.exports = async function jwt(req, res) {
+export default async function jwt(req, res) {
   // The ReadMe project data is obtained via API in `lib/readme.js`.
   const { project } = this;
 
@@ -24,7 +24,7 @@ module.exports = async function jwt(req, res) {
       pass: '',
     };
 
-    const token = sign(user, project.jwtSecret);
+    const token = jsonwebtoken.sign(user, project.jwtSecret);
 
     // Instead of giving the user the standard link to the API docs we stored in the request context,
     // we construct a "magic" link that contains the JWT. This link will automatically log the user into the docs!
@@ -37,4 +37,4 @@ module.exports = async function jwt(req, res) {
     res.header('x-readme-label', req.user);
     res.header('x-readme-email', req.email);
   }
-};
+}
