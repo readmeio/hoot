@@ -103,7 +103,7 @@ export default async function buildApp({ project = null, openapi = false, logger
 
     instance.get('/login', (req, res) => {
       // If they're already logged in, don't show login page
-      if (req.user) {
+      if (req.requestContext.get('user')) {
         // if this option is included, send them back to the ReadMe docs!
         if (req.query.readme) return res.redirect(req.requestContext.get('jwt'));
         return res.redirect('/home');

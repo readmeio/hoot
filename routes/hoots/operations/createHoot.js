@@ -25,7 +25,7 @@ export function createHoot(fastify, path) {
       const hoot = new Hoot({
         post: filter.clean(req.body.post),
         replyto: req.body.replyto || undefined,
-        username: req.user,
+        username: req.requestContext.get('user'),
       });
 
       try {

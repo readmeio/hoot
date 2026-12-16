@@ -10,7 +10,9 @@ import { getBaseUrl, getPort } from './lib/utils.js';
 import Hoot from './models/hoot.js';
 
 if (!process.env.API_KEY) {
-  throw new Error('Oops! The ReadMe API key is missing. Check your .env file!');
+  throw new Error('Oops! The ReadMe API key, `API_KEY`, is missing. Check your .env file!');
+} else if (!process.env.RESTLESS_KEY) {
+  throw new Error('Oops! The Restless API key, `RESTLESS_KEY`, is missing. Check your .env file!');
 }
 
 async function start() {
