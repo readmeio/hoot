@@ -10,8 +10,6 @@
   - See this example in `/middleware/metrics.js`
 - [ReadMe Custom Login](https://docs.readme.com/guides/docs/custom-login-with-readme) to log users into the API documentation, which allows them to interact with the Hoot API using their Hoot login credentials
   - See this example in `/middleware/jwt.js`
-- [`@fastify/swagger`](https://github.com/fastify/fastify-swagger) and [`fastify-type-provider-zod`](https://github.com/turkerdev/fastify-type-provider-zod) to generate a full OpenAPI document from the [Zod](https://zod.dev) schemas that each route in the `/routes` directory is documented and validated with
-  - Schemas live in `/lib/types.js`, the `@fastify/swagger` configuration is in `/lib/openapi.js`, and `npm run openapi` writes the document to `openapi.json` (see `/bin/openapi/generate.js`)
 - [`rdme`](https://github.com/readmeio/rdme) to upload the OpenAPI document to ReadMe's interactive [API Explorer](https://github.com/readmeio/api-explorer)
   - See the `rdme` usage in `/bin/openapi/upload.sh`
 - [`@readme/oxlint-config`](https://github.com/readmeio/standards), which ensures that this codebase conforms to ReadMe's core coding standards
