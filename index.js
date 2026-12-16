@@ -4,81 +4,38 @@ if (!process.env.API_KEY) {
   throw new Error('Oops! The ReadMe API key is missing. Check your .env file!');
 }
 
-const bodyParser = require('body-parser');
-const cookieParser = require('cookie-parser');
-const cors = require('cors');
-const express = require('express');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const mongoose = require('mongoose');
 
+const buildApp = require('./app');
+const fixtures = require('./lib/fixtures');
+const Hoot = require('./lib/hoot.model');
+const getProject = require('./lib/readme');
 const utils = require('./lib/utils');
 
-MongoMemoryServer.create().then(mongoServer => {
-  const mongoUri = mongoServer.getUri();
-  mongoose.connect(mongoUri);
-});
+async function start() {
+  // Get project settings via ReadMe API
+  const project = await getProject();
 
-const Hoot = require('./lib/hoot.model');
+  const mongoServer = await MongoMemoryServer.create();
+  await mongoose.connect(mongoServer.getUri());
 
-// Create some test hoots on startup so there's always some data
-Hoot.create(require('./lib/fixtures'));
+  // Create some test hoots on startup so there's always some data
+  await Hoot.create(fixtures);
 
-const app = express();
+  const app = await buildApp({ project });
 
-// Get project settings via ReadMe API
-require('./lib/readme')(app).catch(err => {
-  // eslint-disable-next-line no-console
-  console.error(err);
-  process.exit(1);
-});
+  // Listen on all interfaces so hosting providers like Render can route traffic to us.
+  await app.listen({ port: utils.getPort(), host: '0.0.0.0' });
 
-// Receive JSON
-app.use(bodyParser.urlencoded({ extended: false }));
-app.use(bodyParser.json());
-
-app.use(cors());
-
-app.use(cookieParser());
-
-// Serve everything in /public
-app.use(express.static('public'));
-app.set('views', './public/views');
-
-// Trust x-forwarded-* headers
-app.set('trust proxy', true);
-
-// Load middleware from the `/middleware` directory
-require('./middleware')(app);
-
-// Load API routes from the `/api` directory
-app.use('/api', require('./api'));
-
-// Load standard routes
-app.set('view engine', 'pug');
-app.get('/', (req, res) => res.redirect('/home'));
-app.get('/login', (req, res) => {
-  // If they're already logged in, don't show login page
-  if (req.user) {
-    // if this option is included, send them back to the ReadMe docs!
-    if (req.query.readme) return res.redirect(res.locals.jwt);
-    return res.redirect('/home');
-  }
-  return res.render('login');
-});
-
-app.get('/logout', (req, res) => {
-  delete res.clearCookie('username');
-  res.redirect('/');
-});
-app.get('/home', (req, res) => res.render('home'));
-
-app.get('/hoot/:id', (req, res) => res.render('home', { hoot: req.params.id }));
-
-app.get('/@:user', (req, res) => res.render('home', { username: req.params.user }));
-
-app.listen(utils.getPort(), () => {
   // eslint-disable-next-line no-console
   console.log(`Hoot app started at ${utils.getBaseUrl()}`);
   // eslint-disable-next-line no-console
   console.log(`Listening on port ${utils.getPort()}`);
+}
+
+start().catch(err => {
+  // eslint-disable-next-line no-console
+  console.error(err);
+  process.exit(1);
 });

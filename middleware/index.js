@@ -1,11 +1,10 @@
 const authorization = require('./authorization');
 const jwt = require('./jwt');
-const metrics = require('./metrics');
-const proxy = require('./proxy');
 
-module.exports = function (app) {
-  app.use(proxy);
-  app.use(authorization);
-  app.use(jwt);
-  app.use('/api', metrics);
+module.exports = function registerHooks(fastify) {
+  fastify.decorateRequest('user', null);
+  fastify.decorateRequest('email', null);
+
+  fastify.addHook('onRequest', authorization);
+  fastify.addHook('onRequest', jwt);
 };

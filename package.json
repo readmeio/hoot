@@ -12,18 +12,22 @@
   "scripts": {
     "format": "oxlint --fix && oxfmt --write",
     "lint": "oxlint && oxfmt --check",
-    "posttest": "bash ./bin/openapi/generate.sh && rdme openapi:validate openapi.json",
+    "openapi": "node bin/openapi/generate.js",
+    "posttest": "npm run openapi && rdme openapi:validate openapi.json",
     "start": "node index.js",
     "test": "npm run lint",
     "upload": "export $(grep -v '^#' .env | xargs) && bash ./bin/openapi/upload.sh"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/formbody": "^9.0.2",
+    "@fastify/request-context": "^7.0.6",
+    "@fastify/static": "^11.0.0",
+    "@fastify/view": "^12.0.1",
     "bad-words": "^3.0.4",
-    "body-parser": "^1.19.0",
-    "cookie-parser": "^1.4.5",
-    "cors": "^2.8.5",
     "dotenv": "^16.1.4",
-    "express": "^4.17.1",
+    "fastify": "^5.12.10",
     "jsonwebtoken": "^9.0.0",
     "mongodb-memory-server": "^12.0.0",
     "mongoose": "^9.13.6",
@@ -31,11 +35,11 @@
     "readmeio": "^6.1.0"
   },
   "devDependencies": {
+    "@fastify/swagger": "^9.10.0",
     "@readme/oxlint-config": "^15.2.1",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "rdme": "8.6.1",
-    "swagger-inline": "^6.1.1"
+    "rdme": "8.6.1"
   },
   "engines": {
     "node": "^24"

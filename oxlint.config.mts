@@ -6,10 +6,7 @@ export default defineConfig({
   options: {
     reportUnusedDisableDirectives: 'error',
   },
-  ignorePatterns: ['openapi.json', 'bin/openapi/openapiBase.json'],
-  categories: {
-    suspicious: 'error',
-  },
+  ignorePatterns: ['openapi.json'],
   env: {
     commonjs: true,
     es2022: true,

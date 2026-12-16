@@ -3,9 +3,9 @@
 
 // For simplicity's sake, we log users into Hoot with just a username and no password.
 // When users log in, we simply store their username in a cookie — see $('#login').submit() in public/script.js
-// When users log out, we simply clear the cookie — see the /logout route in index.js
+// When users log out, we simply clear the cookie — see the /logout route in app.js
 
-module.exports = (req, res, next) => {
+module.exports = async req => {
   // Authorization headers are used to authenticate requests from the HTTP API
   // We also pass users' Basic Auth credentials into the API docs via Custom Login! See middleware/jwt.js
   if (req.headers.authorization) {
@@ -13,13 +13,14 @@ module.exports = (req, res, next) => {
       const b64 = req.headers.authorization.split(' ')[1];
       const [user] = Buffer.from(b64, 'base64').toString('utf8').split(':');
       req.user = user;
-    } catch (e) {} // eslint-disable-line no-empty
+    } catch {
+      // A malformed `Authorization` header just means the request isn't logged in.
+    }
   } else {
     // When the users visit the site, we look for the 'username' cookie.
     // If we find the cookie, we log them in!
     req.user = req.cookies.username;
   }
   req.email = `${req.user}@hoot.at`;
-  res.locals.user = req.user;
-  next();
+  req.requestContext.set('user', req.user);
 };

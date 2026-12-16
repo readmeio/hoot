@@ -1,8 +1,8 @@
 #!/bin/bash
 if [[ -z "${API_KEY}" ]]; then
-  echo "Oops! Unable to locate your API key! Is your .env file populated? If so, see the FAQ in SETUP.md for more info."
+  echo "Oops! Unable to locate your API key! Is your .env file populated? See SETUP.md for more info."
 else
-  bash ./bin/openapi/generate.sh
+  node ./bin/openapi/generate.js
   echo "Loading rdme..."
   npx rdme openapi --key $API_KEY
 fi
