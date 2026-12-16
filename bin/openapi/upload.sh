@@ -4,5 +4,5 @@ if [[ -z "${API_KEY}" ]]; then
 else
   node ./bin/openapi/generate.js
   echo "Loading rdme..."
-  npx rdme openapi --key $API_KEY
+  npx rdme openapi upload openapi.json --key $API_KEY
 fi
