@@ -1,8 +1,8 @@
-const { httpError } = require('../../../lib/utils');
-const { BigHoot, ErrorResponse, HootPathParams } = require('../../../lib/types');
-const { loadHootIntoContext } = require('../context');
+import { BigHoot, ErrorResponse, HootPathParams } from '../../../lib/types.js';
+import { httpError } from '../../../lib/utils.js';
+import { loadHootIntoContext } from '../context.js';
 
-function getHoot(fastify, path) {
+export function getHoot(fastify, path) {
   fastify.get(path, {
     schema: {
       summary: 'Get a hoot',
@@ -26,5 +26,3 @@ function getHoot(fastify, path) {
     },
   });
 }
-
-module.exports = { getHoot };

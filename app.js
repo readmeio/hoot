@@ -1,18 +1,18 @@
-const path = require('node:path');
+import path from 'node:path';
 
-const fastifyCookie = require('@fastify/cookie');
-const fastifyCors = require('@fastify/cors');
-const fastifyFormbody = require('@fastify/formbody');
-const { fastifyRequestContext } = require('@fastify/request-context');
-const fastifyStatic = require('@fastify/static');
-const fastifyView = require('@fastify/view');
-const Fastify = require('fastify');
-const { serializerCompiler, validatorCompiler } = require('fastify-type-provider-zod');
-const pug = require('pug');
+import fastifyCookie from '@fastify/cookie';
+import fastifyCors from '@fastify/cors';
+import fastifyFormbody from '@fastify/formbody';
+import { fastifyRequestContext } from '@fastify/request-context';
+import fastifyStatic from '@fastify/static';
+import fastifyView from '@fastify/view';
+import Fastify from 'fastify';
+import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
+import pug from 'pug';
 
-const attachRoutes = require('./routes');
-const openapiOptions = require('./lib/openapi');
-const registerHooks = require('./middleware');
+import openapiOptions from './lib/openapi.js';
+import registerHooks from './middleware/index.js';
+import attachRoutes from './routes/index.js';
 
 /**
  * Render a Pug view from `public/views`. Our templates rely on data that our hooks store in the
@@ -39,7 +39,7 @@ function render(req, res, view, data = {}) {
  *    OpenAPI definition.
  * @param {boolean|object} [opts.logger] Fastify logger configuration.
  */
-module.exports = async function buildApp({ project = null, openapi = false, logger = false } = {}) {
+export default async function buildApp({ project = null, openapi = false, logger = false } = {}) {
   const app = Fastify({
     logger,
     // Trust x-forwarded-* headers
@@ -56,8 +56,9 @@ module.exports = async function buildApp({ project = null, openapi = false, logg
   // `@fastify/swagger` needs to be registered before any routes so it can pick up their schemas.
   // It's only used for generating our OpenAPI definition so we don't load it on the live server.
   if (openapi) {
-    // oxlint-disable-next-line node/global-require -- this is a dev dependency.
-    await app.register(require('@fastify/swagger'), openapiOptions);
+    // This is a dev dependency so we only import it when we need it.
+    const { default: fastifySwagger } = await import('@fastify/swagger');
+    await app.register(fastifySwagger, openapiOptions);
   }
 
   // Fastify rejects requests without a body on routes that have a body schema. Treat a missing body
@@ -80,12 +81,12 @@ module.exports = async function buildApp({ project = null, openapi = false, logg
 
   // Serve everything in /public
   await app.register(fastifyStatic, {
-    root: path.join(__dirname, 'public'),
+    root: path.join(import.meta.dirname, 'public'),
   });
 
   await app.register(fastifyView, {
     engine: { pug },
-    root: path.join(__dirname, 'public', 'views'),
+    root: path.join(import.meta.dirname, 'public', 'views'),
     viewExt: 'pug',
   });
 
@@ -128,4 +129,4 @@ module.exports = async function buildApp({ project = null, openapi = false, logg
   });
 
   return app;
-};
+}

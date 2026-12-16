@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const schema = new mongoose.Schema(
   {
@@ -24,4 +24,4 @@ const schema = new mongoose.Schema(
 
 schema.path('post').validate(post => post.length <= 280, 'Post must be under 280 characters');
 
-module.exports = mongoose.model('Hoot', schema);
+export default mongoose.model('Hoot', schema);

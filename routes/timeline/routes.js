@@ -1,7 +1,7 @@
-const { getTimeline } = require('./operations/getTimeline');
-const { getUserTimeline } = require('./operations/getUserTimeline');
+import { getTimeline } from './operations/getTimeline.js';
+import { getUserTimeline } from './operations/getUserTimeline.js';
 
-module.exports = async function routes(fastify) {
+export default async function routes(fastify) {
   fastify.register(
     async instance => {
       getTimeline(instance, '/');
@@ -9,4 +9,4 @@ module.exports = async function routes(fastify) {
     },
     { prefix: '/timeline' },
   );
-};
+}

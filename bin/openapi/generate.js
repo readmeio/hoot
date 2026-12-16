@@ -1,9 +1,9 @@
 // Generates our OpenAPI definition, `openapi.json`, from the JSON Schema that our API routes are
 // documented with. See `lib/openapi.js` for the `@fastify/swagger` configuration.
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 
-const buildApp = require('../../app');
+import buildApp from '../../app.js';
 
 async function generate() {
   const app = await buildApp({ openapi: true });
@@ -12,7 +12,7 @@ async function generate() {
   const definition = app.swagger();
   await app.close();
 
-  const output = path.join(__dirname, '..', '..', 'openapi.json');
+  const output = path.join(import.meta.dirname, '..', '..', 'openapi.json');
   fs.writeFileSync(output, `${JSON.stringify(definition, null, 2)}\n`);
 
   // eslint-disable-next-line no-console

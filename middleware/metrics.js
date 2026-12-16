@@ -1,9 +1,9 @@
-const readmeio = require('readmeio');
+import readmeio from 'readmeio';
 
 // This is the hook for sending request and response data to Readme's API Metrics!
 // See the docs: https://docs.readme.com/main/docs/sending-logs-to-readme-with-nodejs
 
-module.exports = async (req, res) => {
+export default async function metrics(req, res) {
   if (!req.user) return;
 
   // The ReadMe SDK works with Node's native `IncomingMessage` and `ServerResponse` objects, so we
@@ -16,4 +16,4 @@ module.exports = async (req, res) => {
     label: req.user,
     email: req.email,
   });
-};
+}

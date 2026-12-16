@@ -8,7 +8,6 @@ export default defineConfig({
   },
   ignorePatterns: ['openapi.json'],
   env: {
-    commonjs: true,
     es2022: true,
     node: true,
   },
