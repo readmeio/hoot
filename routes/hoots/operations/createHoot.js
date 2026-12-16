@@ -1,4 +1,4 @@
-import Filter from 'bad-words';
+import { Filter } from 'bad-words';
 
 import { BigHoot, CreateHootRequest, ErrorResponse } from '../../../lib/types.js';
 import { httpError } from '../../../lib/utils.js';
