@@ -14,7 +14,7 @@
     "format": "oxlint --fix && oxfmt --write",
     "lint": "oxlint && oxfmt --check",
     "openapi": "node bin/openapi/generate.js",
-    "posttest": "npm run openapi && rdme openapi:validate openapi.json",
+    "posttest": "npm run openapi && rdme openapi validate openapi.json",
     "start": "node index.js",
     "test": "npm run lint",
     "upload": "export $(grep -v '^#' .env | xargs) && bash ./bin/openapi/upload.sh"
@@ -42,7 +42,7 @@
     "@readme/oxlint-config": "^15.2.1",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "rdme": "8.6.1"
+    "rdme": "12.0.0"
   },
   "engines": {
     "node": "^24"
