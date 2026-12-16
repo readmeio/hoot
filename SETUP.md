@@ -16,18 +16,10 @@ API_KEY=<Your ReadMe API Key Here>
 npm run upload
 ```
 
-3. Feel free to poke around in the code — when you're ready, click the **Show** button to interact with your very own Hoot platform!
+3. Feel free to poke around in the code — when you're ready, run `npm start` and open http://localhost:4007 to interact with your very own Hoot platform!
 
 ## ReadMe Project Data Disclaimer
 
 Be sure to create a **new** project on ReadMe — we **do not** recommend connecting Hoot to an exising ReadMe project that is already connected to a production API!
 
 The Custom Login and API Metrics examples in this code are **simplified and for demonstrative purposes**.
-
-## FAQ
-
-#### Where can I access my terminal if I'm using Glitch?
-
-Click the **Tools** button in the lower-lefthand corner and select **Terminal** (see image below). If you can't see the **Tools** button, you'll need to [remix the project](https://glitch.com/edit/#!/remix/hoot) first!
-
-<img width="200" alt="Glitch Terminal Screenshot" src="https://user-images.githubusercontent.com/8854718/80822049-7eb3e080-8b9f-11ea-8512-2d4be9d5a6c1.png">
