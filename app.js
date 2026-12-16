@@ -7,11 +7,11 @@ const { fastifyRequestContext } = require('@fastify/request-context');
 const fastifyStatic = require('@fastify/static');
 const fastifyView = require('@fastify/view');
 const Fastify = require('fastify');
+const { serializerCompiler, validatorCompiler } = require('fastify-type-provider-zod');
 const pug = require('pug');
 
-const api = require('./api');
+const attachRoutes = require('./routes');
 const openapiOptions = require('./lib/openapi');
-const schemas = require('./lib/schemas');
 const registerHooks = require('./middleware');
 
 /**
@@ -44,14 +44,12 @@ module.exports = async function buildApp({ project = null, openapi = false, logg
     logger,
     // Trust x-forwarded-* headers
     trustProxy: true,
-    ajv: {
-      customOptions: {
-        // `example` isn't a JSON Schema keyword but OpenAPI supports it, and we use it throughout
-        // our schemas to make our API docs more useful.
-        keywords: ['example'],
-      },
-    },
   });
+
+  // Our API routes define their request and response schemas with Zod (see `lib/types.js`), so we
+  // validate and serialize with Zod instead of Fastify's default of Ajv and fast-json-stringify.
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
 
   app.decorate('project', project);
 
@@ -61,8 +59,6 @@ module.exports = async function buildApp({ project = null, openapi = false, logg
     // oxlint-disable-next-line node/global-require -- this is a dev dependency.
     await app.register(require('@fastify/swagger'), openapiOptions);
   }
-
-  schemas.forEach(schema => app.addSchema(schema));
 
   // Fastify rejects requests without a body on routes that have a body schema. Treat a missing body
   // as an empty one instead, so optional bodies (like the one for liking a hoot) can be left off
@@ -98,8 +94,8 @@ module.exports = async function buildApp({ project = null, openapi = false, logg
   await app.register(async instance => {
     registerHooks(instance);
 
-    // Load API routes from the `/api` directory
-    instance.register(api, { prefix: '/api' });
+    // Load API routes from the `/routes` directory
+    instance.register(attachRoutes, { prefix: '/api' });
 
     // Load standard routes
     instance.get('/', (req, res) => res.redirect('/home'));

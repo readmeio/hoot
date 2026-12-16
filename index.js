@@ -9,7 +9,7 @@ const mongoose = require('mongoose');
 
 const buildApp = require('./app');
 const fixtures = require('./lib/fixtures');
-const Hoot = require('./lib/hoot.model');
+const Hoot = require('./models/hoot');
 const getProject = require('./lib/readme');
 const utils = require('./lib/utils');
 
