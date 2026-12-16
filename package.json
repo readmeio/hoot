@@ -12,6 +12,7 @@
   "main": "index.js",
   "scripts": {
     "format": "oxlint --fix && oxfmt --write",
+    "hoot": "node bin/cli/index.js",
     "lint": "oxlint && oxfmt --check",
     "openapi": "node bin/openapi/generate.js",
     "posttest": "npm run openapi && rdme openapi validate openapi.json",
@@ -40,6 +41,7 @@
   "devDependencies": {
     "@fastify/swagger": "^9.10.0",
     "@readme/oxlint-config": "^15.2.1",
+    "commander": "^15.1.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "rdme": "12.0.0"

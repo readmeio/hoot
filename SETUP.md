@@ -18,6 +18,20 @@ npm run upload
 
 3. Feel free to poke around in the code — when you're ready, run `npm start` and open http://localhost:4007 to interact with your very own Hoot platform!
 
+## Command Line Client
+
+There's also a small CLI in `bin/cli` for reading and posting hoots from your terminal. It talks to your local server by default; pass `--env production` to use https://hoot.at, or `--url` (or `HOOT_URL`) for any other Hoot server.
+
+```
+npm run hoot -- login owlbert
+npm run hoot -- list
+npm run hoot -- post "just setting up my hoot"
+npm run hoot -- reply <hoot id> "hoot hoot"
+npm run hoot -- logout
+```
+
+Since Hoot has no passwords, logging in only saves your username to `~/.config/hoot/config.json`. You're logged into each server separately, so you can be logged into local and production at the same time. Run `npm run hoot -- --help` to see every command.
+
 ## ReadMe Project Data Disclaimer
 
 Be sure to create a **new** project on ReadMe — we **do not** recommend connecting Hoot to an exising ReadMe project that is already connected to a production API!
