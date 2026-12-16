@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "apis": [
+    {
+      "name": "Hoot",
+      "rootDir": ".",
+      "oasFile": "openapi.json",
+      "framework": "Fastify",
+      "language": "javascript",
+      "baseUrl": "https://hoot.at",
+      "internal": false,
+      "testCurl": "curl -sS http://localhost:4007/api/timeline",
+      "oasSource": {
+        "kind": "found",
+        "path": "openapi.json"
+      },
+      "lastSyncedAt": "2026-12-16T17:38:03.396Z",
+      "id": "60fc6c99-6be3-4967-867b-1a774181bd67",
+      "requestIdPrefix": "HOO",
+      "projectId": "d29049f9-ca0b-4890-8a32-6a222aa6f420"
+    }
+  ]
+}

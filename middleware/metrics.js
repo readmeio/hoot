@@ -4,7 +4,8 @@ import readmeio from 'readmeio';
 // See the docs: https://docs.readme.com/main/docs/sending-logs-to-readme-with-nodejs
 
 export default async function metrics(req, res) {
-  if (!req.user) return;
+  const user = req.requestContext.get('user');
+  if (!user) return;
 
   // The ReadMe SDK works with Node's native `IncomingMessage` and `ServerResponse` objects, so we
   // hand it the raw objects that Fastify wraps. This hook runs as a `preHandler`, after Fastify has
@@ -12,8 +13,8 @@ export default async function metrics(req, res) {
   req.raw.body = req.body;
 
   readmeio.log(process.env.API_KEY, req.raw, res.raw, {
-    apiKey: req.user,
-    label: req.user,
-    email: req.email,
+    apiKey: user,
+    label: user,
+    email: req.requestContext.get('email'),
   });
 }

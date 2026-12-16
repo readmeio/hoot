@@ -27,6 +27,7 @@
     "@fastify/request-context": "^7.0.6",
     "@fastify/static": "^11.0.0",
     "@fastify/view": "^12.0.1",
+    "@restlessai/sdk": "^0.8.0",
     "bad-words": "^4.1.5",
     "dotenv": "^18.0.10",
     "fastify": "^5.12.10",

@@ -23,12 +23,13 @@ export function likeHoot(fastify, path) {
         throw httpError(404, 'Unable to locate that specified hoot id!');
       }
 
-      const previouslyLiked = hoot.likes.includes(req.user);
-      hoot.likes = hoot.likes.filter(like => like !== req.user);
+      const user = req.requestContext.get('user');
+      const previouslyLiked = hoot.likes.includes(user);
+      hoot.likes = hoot.likes.filter(like => like !== user);
 
       const liked = req.body?.liked;
       if (liked || (liked === undefined && !previouslyLiked)) {
-        hoot.likes.push(req.user);
+        hoot.likes.push(user);
       }
 
       try {
