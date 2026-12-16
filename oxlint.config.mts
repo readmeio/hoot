@@ -13,6 +13,13 @@ export default defineConfig({
   },
   overrides: [
     {
+      // The CLI talks to people through the console.
+      files: ['bin/cli/**/*.js'],
+      rules: {
+        'no-console': 'off',
+      },
+    },
+    {
       files: ['public/**/*.js'],
       env: {
         browser: true,
